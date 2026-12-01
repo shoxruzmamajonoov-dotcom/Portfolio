@@ -21,6 +21,8 @@ const OY=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentyab
 const sana=d=>{const[y,m]=d.split('-');return OY[+m-1]+' '+y};
 const SNIPPETS=[
 /*IG*/
+ {"a": "G'aybulla Tursunov", "t": "Yoring bo'lay", "ig": "DgVPsbvt47u", "d": "2026-11-29"},
+ {"a": "G'aybulla Tursunov", "t": "Dardinga darmoning bo'lay", "ig": "DgKwntWNYl_", "d": "2026-11-25"},
  {"a": "G'aybulla Tursunov", "t": "Ko'pchilikning muammosi", "ig": "DPyVeagCEs9", "d": "2025-10-13", "v": "6.6M"},
  {"a": "G'aybulla Tursunov", "t": "Meni bir dardim bor", "ig": "DQCEkHQDS1a", "d": "2025-10-19", "v": "2.8M"},
  {"a": "G'aybulla Tursunov", "t": "Yangi qo'shiq", "ig": "DQenkumjcY6", "d": "2025-10-31", "v": "4.8M"},
