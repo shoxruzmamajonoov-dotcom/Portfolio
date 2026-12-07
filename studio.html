@@ -24,13 +24,12 @@ body::before{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none
 body::after{content:"";position:fixed;inset:0;z-index:89;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
 @keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-5%,3%)}50%{transform:translate(4%,-4%)}75%{transform:translate(-3%,-2%)}100%{transform:translate(2%,5%)}}
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;mix-blend-mode:difference}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-.logo{font-family:Anton,sans-serif;font-size:18px;letter-spacing:.04em}
-nav ul{display:flex;gap:clamp(12px,2vw,28px);list-style:none}
-nav ul a{opacity:.8;white-space:nowrap}nav ul a:hover{opacity:1}
-nav ul li+li::before{content:"•";margin-right:clamp(12px,2vw,28px);opacity:.5}
-@media(max-width:720px){nav ul{gap:7px;font-size:10.5px;letter-spacing:.06em}nav ul li+li::before{margin-right:7px}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(8,8,8,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);color:#f2f2f2}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:14px}
+nav ul{display:flex;gap:8px;list-style:none;min-width:0;overflow-x:auto;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}
+nav ul a{display:block;white-space:nowrap;padding:8px 15px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:rgba(255,255,255,.04);transition:background .2s,color .2s,border-color .2s}
+nav ul a:hover,nav ul a.on{background:#f2f2f2;color:#0a0a0a;border-color:#f2f2f2}
+@media(max-width:720px){nav .wrap{height:54px;gap:10px}nav ul{gap:5px;font-size:10px;letter-spacing:.04em}nav ul a{padding:6px 8px}}@media(max-width:430px){nav .logo{display:none}nav .wrap{justify-content:center}nav .wrap{padding-left:10px;padding-right:10px}nav ul{gap:3px;font-size:9px;letter-spacing:0}nav ul a{padding:6px 6px}}
 /* hero */
 .hero{min-height:100svh;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,96px);padding:84px var(--g) 40px;position:relative}
 .hero .vf{width:auto;height:calc(100svh - 124px);max-height:1100px;min-height:480px;aspect-ratio:9/16}
@@ -130,7 +129,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="#top">SM</a>
-<ul class="mono"><li><a href="#clip">Clip</a></li><li><a href="#snippet">Snippet</a></li><li><a href="#backstage">Backstage</a></li><li><a href="#haqida">Men haqimda</a></li></ul></div></nav>
+<ul class="mono"><li><a href="#clip">Clip</a></li><li><a href="#snippet">Snippet</a></li><li><a href="#project">Project</a></li><li><a href="#backstage">Backstage</a></li><li><a href="#haqida">Men haqimda</a></li></ul></div></nav>
 
 <header class="hero" id="top">
  <div class="vf rv"><video src="m/hero.mp4" poster="m/hero.jpg" muted loop playsinline autoplay preload="metadata"></video><i></i><i></i><i></i><i></i><span class="rec mono">Rec</span><span class="fmt mono">4K · 50</span><span class="tc mono" id="tc">00:00:00:00</span></div>
@@ -222,5 +221,6 @@ function openIG(id,t,a){show(t,a,`<iframe src="https://www.instagram.com/reel/${
 function closeLB(){fr.innerHTML='';lb.hidden=true;document.body.style.overflow='';if(last)last.focus()}
 document.getElementById('lbX').onclick=closeLB;lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLB()});
 </script>
+<script>/*navOn*/(()=>{const L=[...document.querySelectorAll('nav ul a')];const f=()=>{let c=null;L.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<120)c=a});L.forEach(a=>a.classList.toggle('on',a===c))};addEventListener('scroll',f,{passive:true});f()})();</script>
 </body>
 </html>
